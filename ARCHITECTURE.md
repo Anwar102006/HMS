@@ -8,7 +8,7 @@ We use **NPM Workspaces** and **Turbo** to manage dependencies and build process
 
 ### Components:
 1.  **@hms/shared**: Contains shared TypeScript interfaces, enums, and constants used by both frontend and backend.
-2.  **@hms/backend**: A RESTful API built with Node.js and Express.
+2.  **@hms/backend-node**: A RESTful API built with Node.js and Express.
     - **Database**: MongoDB with Mongoose ODM.
     - **Auth**: JWT (Access/Refresh token pattern).
     - **Documentation**: Swagger/OpenAPI.

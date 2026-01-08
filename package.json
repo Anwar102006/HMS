@@ -14,8 +14,8 @@
     },
     "workspaces": [
         "frontend",
-        "backend",
-        "shared",
-        "backend-java-legacy"
+        "backend-node",
+        "backend-java",
+        "shared"
     ]
 }

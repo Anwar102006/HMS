@@ -14,7 +14,7 @@ services:
   backend:
     build:
       context: .
-      dockerfile: backend/Dockerfile
+      dockerfile: backend-node/Dockerfile
     container_name: hms-backend
     environment:
       - PORT=8080

@@ -6,14 +6,12 @@ A production-ready, full-stack Hospital Management System featuring a Node.js/Ex
 
 ```text
 HOSPITAL_MANAGMENT_SYSTEM/
-├── apps/
-│   ├── backend/          # Node.js + Express + MongoDB + TypeScript
-│   ├── frontend/         # React + Vite + Tailwind (Transformed to @hms/frontend)
-│   └── backend-java/     # Original Java backend (Reference)
-├── packages/
-│   └── shared/           # Shared TypeScript interfaces and enums
-├── docker-compose.yml    # Full system orchestration
-└── package.json          # Root workspace configuration
+├── backend-node/     # Node.js + Express + MongoDB + TypeScript
+├── backend-java/     # Original Java backend (Spring Boot)
+├── frontend/         # React + Vite + Tailwind
+├── shared/           # Shared TypeScript interfaces and enums
+├── docker-compose.yml # Full system orchestration
+└── package.json      # Root workspace configuration
 ```
 
 ## 🚀 Quick Start
