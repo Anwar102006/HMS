@@ -1,0 +1,21 @@
+{
+    "name": "hospital-management-system-monorepo",
+    "private": true,
+    "scripts": {
+        "dev": "turbo run dev",
+        "build": "turbo run build",
+        "test": "turbo run test",
+        "lint": "turbo run lint",
+        "docker:build": "docker-compose build",
+        "docker:up": "docker-compose up"
+    },
+    "devDependencies": {
+        "turbo": "^1.11.2"
+    },
+    "workspaces": [
+        "frontend",
+        "backend",
+        "shared",
+        "backend-java-legacy"
+    ]
+}

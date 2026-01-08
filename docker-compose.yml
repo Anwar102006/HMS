@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: hms-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - hms-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: hms-backend
+    environment:
+      - PORT=8080
+      - MONGODB_URI=mongodb://mongodb:27017/hms
+      - JWT_SECRET=your_jwt_secret_key_should_be_long_and_random
+      - JWT_REFRESH_SECRET=your_jwt_refresh_secret_key_should_be_long_and_random
+      - NODE_ENV=production
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mongodb
+    networks:
+      - hms-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: hms-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - hms-network
+
+volumes:
+  mongodb_data:
+    driver: local
+
+networks:
+  hms-network:
+    driver: bridge
